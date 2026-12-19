@@ -1,0 +1,44 @@
+name: Import original website media
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/import-media.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download public website assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          base='https://narae-rozebien-gumi.dewylodge129.chatgpt.site'
+          for file in community-amenities.png hero.png lifestyle.png visit-8654.jpg visit-8655.jpg visit-8654.mp4 visit-8655.mp4; do
+            curl --fail --location --retry 2 --silent --show-error "$base/$file" --output "$file"
+          done
+          sha256sum -c <<'CHECKSUMS'
+          a788bc75089eabd4a367e8a03a608cf54f358e27b5134760cff9134e6e17f570  community-amenities.png
+          1bea293de30a1228bc6b27300481549e4c4af746c3ea49d159cef179613ab7d4  hero.png
+          b8b657e82d095fe097154590e7030ace436ed7d25293a7059be7c44d515cd135  lifestyle.png
+          37060eddd9d5c5e74d0fdf458aa5ee9cafde106355b97a05c98c8ed70aab4470  visit-8654.jpg
+          9d8af75df88dae39020c1be72d20424ce9b04d7cc1e024b52351a7b62ec661c9  visit-8655.jpg
+          9504886e6771b076e3f313e91c66266b89c16bc4b7fba79fdd042d718e258a84  visit-8654.mp4
+          ffe65bb7ae39cc1c03b12081247570fd885c94600a8515e6a86b5c88e5a8ad99  visit-8655.mp4
+          CHECKSUMS
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('index.html')
+          s = p.read_text()
+          base = 'https://narae-rozebien-gumi.dewylodge129.chatgpt.site/'
+          for name in ['community-amenities.png', 'hero.png', 'lifestyle.png', 'visit-8654.jpg', 'visit-8655.jpg', 'visit-8654.mp4', 'visit-8655.mp4']:
+              s = s.replace(base + name, name)
+          p.write_text(s)
+          PY
+          touch .nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html .nojekyll *.png *.jpg *.mp4
+          git diff --cached --quiet || { git commit -m "Import verified original media"; git push origin HEAD:main; }
