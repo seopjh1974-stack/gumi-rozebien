@@ -19,17 +19,17 @@
 .header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}.header-call{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;border:1px solid #c7a76b;border-radius:30px;color:#f8d99d;padding:8px 12px;font-size:15px;font-weight:750;line-height:1.2;text-decoration:none}.header-call:hover,.header-call:focus-visible{background:#ffffff1a;outline:2px solid #e0bb79;outline-offset:2px}.header-call span:first-child{font-size:16px}.bar{gap:10px}.brand{flex-shrink:0}.menu{flex-shrink:0}@media(max-width:480px){header .shell{width:calc(100% - 22px)}.header-actions{gap:6px}.header-call{font-size:13px;padding:8px 8px;gap:4px}.header-call span:first-child{font-size:14px}.brand-mark{width:30px;height:30px;font-size:18px}.brand{font-size:13px;gap:6px}.brand small{font-size:8px;letter-spacing:.6px}.bar{gap:5px}.menu{padding:0 6px;line-height:33px;font-size:20px}}@media(max-width:350px){.brand small{display:none}.brand-mark{width:27px;height:27px}.header-call{padding:8px 6px;font-size:12px}}
 header .bar{justify-content:flex-end}
 
-.amenities button{font:inherit;font-size:14px;color:var(--ink);border:1px solid #dce4e0;background:#fff;padding:14px 4px;min-height:48px;cursor:pointer;line-height:1.35;transition:background .18s,color .18s,border-color .18s}
-.amenities button:hover,.amenities button:focus-visible{border-color:#bc9655;outline-color:#bc9655}
-.amenities button[aria-pressed=true]{background:#123743;color:#fff;border-color:#bc9655}
-.community #amenityImage[data-facility]{height:auto;aspect-ratio:3/2;background-image:url(community-amenities.png);background-size:200% 300%;background-repeat:no-repeat}
-.community #amenityImage[data-facility="0"]{background-position:0% 0%}
-.community #amenityImage[data-facility="1"]{background-position:100% 0%}
-.community #amenityImage[data-facility="2"]{background-position:0% 50%}
-.community #amenityImage[data-facility="3"]{background-position:100% 50%}
-.community #amenityImage[data-facility="4"]{background-position:0% 100%}
-.amenity-play{background:transparent;color:#17343d;border:1px solid #dce4e0;padding:8px 15px;font-size:14px;margin-top:12px;min-height:40px}
-.amenity-play:focus-visible{outline:2px solid #bc9655}
+.community-viewport{overflow:hidden;touch-action:pan-y;position:relative;user-select:none}
+.community-track{display:flex;transform:translateX(-100%);will-change:transform}
+.community-slide{flex:0 0 100%;min-width:0}
+.community-slide .feature-image{height:auto;aspect-ratio:3/2}
+.community-slide .community-tile{background-image:url(community-amenities.png);background-size:200% 300%;background-repeat:no-repeat}
+.community-dots{display:flex;justify-content:center;gap:7px;margin:12px 0 0}
+.community-dots i{width:6px;height:6px;border-radius:50%;background:#d4dedb}
+.community-dots i.active{background:#bc9655}
+.community-viewport:focus-visible{outline:2px solid #bc9655;outline-offset:2px}
+.community-swipe-hint{font-size:12px;color:var(--muted);margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){.community-track{transition:none!important}}
 .business-footer{background:#101f36;text-align:left;color:#e3e9ef;padding:26px 0 110px;font-size:14px}
 .business-footer h2{color:#d8bd87;font-size:19px;line-height:1.4;margin:0 0 15px;font-weight:750}
 .business-footer p{margin:10px 0;line-height:1.65}
@@ -50,7 +50,7 @@ header .bar{justify-content:flex-end}
 <section class="section"><div class="shell intro-grid"><div><p class="sub">계약 조건부터 잔여세대, 임대보증금, 모델하우스 방문까지 궁금한 점을 차근차근 안내해 드립니다.</p><blockquote class="quote">천천히, 조금씩 더 단단해질<br>우리 가족의 새로운 시작.</blockquote><a class="btn" href="#consult">나에게 맞는 조건 확인하기</a></div><div class="intro-info"><div class="info-row"><span class="info-icon">⌂</span><div><strong>오래 살 수 있는 내 집</strong><p>장기 민간임대 계약 조건과 거주 기간을 확인하세요.</p></div></div><div class="info-row"><span class="info-icon">₩</span><div><strong>계약부터 입주까지</strong><p>계약금, 중도금, 잔금 일정을 알기 쉽게 안내합니다.</p></div></div><div class="info-row"><span class="info-icon">✓</span><div><strong>보증과 자격 조건 확인</strong><p>임대보증금 보증 및 특별공급 자격을 상담해 드립니다.</p></div></div></div></div></section>
 <section id="benefits" class="section dark"><div class="shell offer"><div><p class="section-label">LEASE BENEFITS</p><h2 class="heading">부담을 줄이는<br>임대 조건</h2><p class="sub">계약 조건은 방문 전에 미리 확인해 보세요.</p><div class="amount"><div class="minor">전용 59㎡ 기준 안내 계약금</div><strong>1,000만원</strong><small>샘플 광고 기준 · 실제 계약 조건 및 잔여세대 확인 필요</small></div></div><div class="benefits"><div class="benefit"><b>5회</b><span>중도금 무이자 안내</span></div><div class="benefit"><b>10년</b><span>장기 민간임대 거주 안내</span></div><div class="benefit"><b>HUG</b><span>임대보증금보증 가입 여부 및 보증 범위 확인</span></div><div class="benefit"><b>특별공급</b><span>청년·신혼부부 해당 여부 및 자격 상담</span></div><p class="footnote">※ 샘플 안내 자료를 참고한 내용입니다. 공급·계약 조건은 최신 공고 및 현장 안내로 확인해야 하며, 보증 및 자격 요건도 별도 확인이 필요합니다.</p></div></div></section>
 <section class="section special"><div class="shell"><p class="section-label">SPECIAL SUPPLY</p><h2 class="heading">청년 · 신혼부부라면<br>특별공급 조건 확인</h2><p class="sub">전용 59㎡ 샘플 공고 기준 임대보증금 비교</p><div class="price-compare"><div><small>일반공급</small><strong>2억 1,300만원</strong></div><div><small>특별공급</small><strong>1억 9,100만원</strong></div></div><div class="save"><small>보증금 차이</small><strong>2,200만원</strong></div><p class="footnote">※ 샘플 안내 자료의 금액 비교이며 실제 공급 여부, 무주택·소득 등 자격 및 최신 금액은 반드시 확인해 주세요.</p><a class="btn" href="#consult">특별공급 상담하기</a></div></section><section id="life" class="section lifestyle"><div class="shell"><p class="section-label">GREEN LIVING</p><h2 class="heading">자연과 함께<br>여유를 누리는 일상</h2><p class="sub">도심 속 정원과 풍부한 녹지 공간</p><div class="feature-image garden" role="img" aria-label="조경 콘셉트 이미지"><span>콘셉트 이미지</span></div></div></section>
-<section class="section community"><div class="shell"><p class="section-label">COMMUNITY</p><h2 class="heading">매일 누리는<br>단지 안의 특별한 공간</h2><p class="sub">약 2,000평 규모의 커뮤니티 안내</p><div class="feature-image pool" id="amenityImage" role="img" aria-label="실내수영장 콘셉트 이미지"><span>콘셉트 이미지</span></div><div class="pool-tag" id="amenityCaption" aria-live="polite">실내수영장 안내</div><div class="amenities" aria-label="커뮤니티 시설 선택"><button type="button" data-amenity="0" aria-pressed="false">피트니스</button><button type="button" data-amenity="1" aria-pressed="false">골프연습장</button><button type="button" data-amenity="2" aria-pressed="false">다목적 체육관</button><button type="button" data-amenity="3" aria-pressed="false">작은 도서관</button><button type="button" data-amenity="4" aria-pressed="false">북카페</button></div><button type="button" class="amenity-play" id="amenityPlay" aria-pressed="false">자동 재생</button><p class="footnote">※ 시설 구성 및 면적은 샘플 자료 기준으로 향후 변경될 수 있습니다. 이미지는 실제 시설이 아닙니다.</p></div></section>
+<section class="section community"><div class="shell"><p class="section-label">COMMUNITY</p><h2 class="heading">매일 누리는<br>단지 안의 특별한 공간</h2><p class="sub">약 2,000평 규모의 커뮤니티 안내</p><div class="community-viewport" id="communitySlider" tabindex="0" role="region" aria-label="커뮤니티 사진 슬라이드, 좌우로 밀거나 방향키로 이동"><div class="community-track"><div class="community-slide" role="group" aria-label="6 / 6" aria-hidden="true" data-clone="true"><div class="feature-image community-tile" style="background-position:0% 100%" role="img" aria-label="북카페 콘셉트 이미지"><span>콘셉트 이미지</span></div><div class="pool-tag">북카페 안내</div></div><div class="community-slide" role="group" aria-label="1 / 6" aria-hidden="false"><div class="feature-image pool" role="img" aria-label="실내수영장 콘셉트 이미지"><span>콘셉트 이미지</span></div><div class="pool-tag">실내수영장 안내</div></div><div class="community-slide" role="group" aria-label="2 / 6" aria-hidden="true"><div class="feature-image community-tile" style="background-position:0% 0%" role="img" aria-label="피트니스 콘셉트 이미지"><span>콘셉트 이미지</span></div><div class="pool-tag">피트니스 안내</div></div><div class="community-slide" role="group" aria-label="3 / 6" aria-hidden="true"><div class="feature-image community-tile" style="background-position:100% 0%" role="img" aria-label="골프연습장 콘셉트 이미지"><span>콘셉트 이미지</span></div><div class="pool-tag">골프연습장 안내</div></div><div class="community-slide" role="group" aria-label="4 / 6" aria-hidden="true"><div class="feature-image community-tile" style="background-position:0% 50%" role="img" aria-label="다목적 체육관 콘셉트 이미지"><span>콘셉트 이미지</span></div><div class="pool-tag">다목적 체육관 안내</div></div><div class="community-slide" role="group" aria-label="5 / 6" aria-hidden="true"><div class="feature-image community-tile" style="background-position:100% 50%" role="img" aria-label="작은 도서관 콘셉트 이미지"><span>콘셉트 이미지</span></div><div class="pool-tag">작은 도서관 안내</div></div><div class="community-slide" role="group" aria-label="6 / 6" aria-hidden="true"><div class="feature-image community-tile" style="background-position:0% 100%" role="img" aria-label="북카페 콘셉트 이미지"><span>콘셉트 이미지</span></div><div class="pool-tag">북카페 안내</div></div><div class="community-slide" role="group" aria-label="1 / 6" aria-hidden="true" data-clone="true"><div class="feature-image pool" role="img" aria-label="실내수영장 콘셉트 이미지"><span>콘셉트 이미지</span></div><div class="pool-tag">실내수영장 안내</div></div></div></div><div class="community-dots" aria-hidden="true"><i class="active"></i><i></i><i></i><i></i><i></i><i></i></div><p class="community-swipe-hint">← 좌우로 밀어서 사진 보기 →</p><p class="footnote">※ 시설 구성 및 면적은 샘플 자료 기준으로 향후 변경될 수 있습니다. 이미지는 실제 시설이 아닙니다.</p></div></section>
 <section class="section interior"><div class="shell"><p class="section-label">INTERIOR</p><h2 class="heading">우리 가족이 꿈꾸는<br>편안한 생활 공간</h2><div class="feature-image living" role="img" aria-label="거실 콘셉트 이미지"><span>콘셉트 이미지</span></div><p class="footnote">모델하우스에서 실제 세대 인테리어 및 마감·옵션을 확인해 주세요.</p><a class="btn" href="#consult">모델하우스 방문 상담</a></div></section>
 <section id="videos" class="section videos"><div class="shell"><p class="section-label">MODEL HOUSE TOUR</p><h2 class="heading">영상으로 만나는<br>모델하우스</h2><p class="sub">실제 모델하우스 내부 영상입니다.</p><div class="video-grid"><article class="video-card"><video controls playsinline muted preload="none" poster="visit-9530-clean.jpg" aria-label="59A 모델하우스 내부 영상" width="720" height="1280"><source src="visit-9530-clean.mp4" type="video/mp4">이 브라우저에서는 동영상을 재생할 수 없습니다.</video><h3>59A 타입 모델하우스</h3><p>현관부터 거실과 주방까지</p></article><article class="video-card"><video controls playsinline muted preload="none" poster="visit-9531-clean.jpg" aria-label="모델하우스 실내 공간 소개 영상" width="720" height="1280"><source src="visit-9531-clean.mp4" type="video/mp4">이 브라우저에서는 동영상을 재생할 수 없습니다.</video><h3>모델하우스 내부 둘러보기</h3><p>실내 생활 공간과 수납 공간</p></article></div><p class="footnote">※ 두 영상은 무음으로 제공됩니다. 모델하우스와 실제 세대의 시공·마감·옵션은 다를 수 있습니다.</p><a href="#consult" class="btn">모델하우스 방문 상담</a></div></section><section id="types" class="section"><div class="shell"><p class="section-label">HOME TYPE</p><h2 class="heading">우리 가족에게 맞는 공간</h2><p class="sub">관심 평형을 선택하고 잔여세대 및 임대 조건을 상담해 보세요.</p><div class="types"><article class="type"><span class="tag">실용적 공간</span><strong>59㎡</strong><p>전용 59㎡ 타입<br>임대보증금과 계약 조건 문의</p><button class="btn" data-type="59㎡">59㎡ 상담하기</button></article><article class="type"><span class="tag">여유로운 공간</span><strong>84㎡</strong><p>전용 84㎡ 타입<br>공급 가능 여부와 잔여세대 문의</p><button class="btn" data-type="84㎡">84㎡ 상담하기</button></article></div><p class="footnote">※ 타입별 공급 여부 및 세부 면적·평면은 현장 안내 자료를 통해 확인해 주세요.</p></div></section>
 <section id="location" class="section" style="background:#f5f5f2"><div class="shell location-wrap"><div><p class="section-label">LOCATION</p><h2 class="heading">산동에서 만나는<br>새로운 주거 생활</h2><div class="place"><b>사업지</b><p>경북 구미시 산동읍 동곡리 산60-3번지 일대</p><a class="maplink" target="_blank" rel="noopener" href="https://map.naver.com/p/search/구미시%20산동읍%20동곡리%20산60-3">네이버 지도에서 보기</a></div></div><div><p class="section-label">PROJECT OVERVIEW</p><h2 class="heading" style="font-size:32px">사업 안내</h2><dl class="summary-table"><div><dt>사업 위치</dt><dd>구미 하이테크밸리 제5단지 A-10BL</dd></div><div><dt>단지 규모</dt><dd>지하 4층 ~ 지상 26층, 31개 동</dd></div><div><dt>총 세대수</dt><dd>2,740세대</dd></div><div><dt>공급 타입</dt><dd>전용 59㎡, 84㎡</dd></div><div><dt>입주 예정</dt><dd>2027년 7월</dd></div></dl><p class="footnote">※ 샘플 자료 기준이며 사업 계획 및 모델하우스 운영 여부는 최신 자료 확인이 필요합니다.</p></div></div></section>
@@ -86,37 +86,53 @@ document.querySelector('#interest').addEventListener('submit',async e=>{
  finally{btn.disabled=false;btn.textContent='관심고객 등록';}
 });
 
-const amenityImage=document.getElementById('amenityImage');
-const amenityCaption=document.getElementById('amenityCaption');
-const amenityButtons=Array.from(document.querySelectorAll('[data-amenity]'));
-const amenityPlay=document.getElementById('amenityPlay');
-const amenityPreload=new Image(); amenityPreload.src='community-amenities.png';
-let currentAmenity=-1, amenityTimer=null;
-function showAmenity(index){
-  currentAmenity=index;
-  const name=amenityButtons[index].textContent.trim();
-  amenityImage.dataset.facility=String(index);
-  amenityImage.setAttribute('aria-label',name+' 콘셉트 이미지');
-  amenityCaption.textContent=name+' 안내';
-  amenityButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
-}
-function stopAmenityRotation(){
-  if(amenityTimer!==null) clearInterval(amenityTimer);
-  amenityTimer=null;
-  amenityPlay.textContent='자동 재생';
-  amenityPlay.setAttribute('aria-pressed','false');
-}
-function startAmenityRotation(){
-  stopAmenityRotation();
-  if(currentAmenity<0) showAmenity(0);
-  amenityTimer=setInterval(()=>showAmenity((currentAmenity+1)%amenityButtons.length),5000);
-  amenityPlay.textContent='자동 재생 멈춤';
-  amenityPlay.setAttribute('aria-pressed','true');
-}
-amenityButtons.forEach((button,index)=>button.addEventListener('click',()=>{
-  showAmenity(index);
-  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) startAmenityRotation();
-}));
-amenityPlay.addEventListener('click',()=>amenityTimer===null?startAmenityRotation():stopAmenityRotation());
+(()=>{
+ const viewport=document.getElementById('communitySlider');
+ const track=viewport.querySelector('.community-track');
+ const slides=Array.from(track.children),dots=Array.from(document.querySelectorAll('.community-dots i'));
+ const count=6,reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let index=1,timer=null,settle=null,busy=false,visible=false,gesture=null;
+ function render(animate){
+  track.style.transition=animate&&!reduced.matches?'transform 500ms ease':'none';
+  track.style.transform='translateX(-'+(index*100)+'%)';
+  const active=(index-1+count)%count;
+  dots.forEach((dot,i)=>dot.classList.toggle('active',i===active));
+  slides.forEach((slide,i)=>slide.setAttribute('aria-hidden',String(i!==active+1)));
+ }
+ function normalize(){
+  clearTimeout(settle);settle=null;
+  if(index===0){index=count;render(false)}
+  if(index===count+1){index=1;render(false)}
+  busy=false;
+ }
+ function move(delta){
+  if(busy)return;
+  index+=delta;busy=!reduced.matches;render(true);
+  if(!busy)normalize();else settle=setTimeout(normalize,520);
+ }
+ function stop(){clearInterval(timer);timer=null}
+ function start(){stop();if(visible&&!document.hidden&&!reduced.matches&&!gesture)timer=setInterval(()=>move(1),2000)}
+ render(false);
+ if('IntersectionObserver' in window){
+  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;start()},{threshold:0.2}).observe(viewport);
+ }else{visible=true;start()}
+ viewport.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  stop();if(busy)normalize();gesture={id:e.pointerId,x:e.clientX,y:e.clientY};
+  try{viewport.setPointerCapture(e.pointerId)}catch{}
+ });
+ viewport.addEventListener('pointerup',e=>{
+  if(!gesture||gesture.id!==e.pointerId)return;
+  const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;gesture=null;
+  if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy))move(dx<0?1:-1);
+  start();
+ });
+ viewport.addEventListener('pointercancel',()=>{gesture=null;start()});
+ viewport.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowRight'?1:-1);start()}
+ });
+ document.addEventListener('visibilitychange',start);
+ reduced.addEventListener('change',()=>{if(busy)normalize();start()});
+})();
 </script>
 </body></html>
